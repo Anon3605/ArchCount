@@ -1,0 +1,35 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="container">
+        <h1>Edit Profile</h1>
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        <form method="POST" action="{{ route('admin.profile.update') }}">
+            @csrf
+            @method('PUT')
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" name="name" class="form-control" value="{{ $user->name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="display_name">Display Name</label>
+                <input type="text" name="display_name" class="form-control" value="{{ $user->display_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ $user->email }}" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password (leave blank to keep current)</label>
+                <input type="password" name="password" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="password_confirmation">Confirm Password</label>
+                <input type="password" name="password_confirmation" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+    </div>
+@endsection
